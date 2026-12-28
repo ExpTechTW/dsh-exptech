@@ -196,12 +196,10 @@
                   headChars: 4096
                   tailChars: 1024
 
-          # ── delegation and workflows ──
+          # ── delegation ──
           - id: delegation
             name: cordis:group
             group: true
-            isolate:
-              workflowEngine: true
             config:
               - id: tool-subagent-control
                 name: '@deepseek-ai/dsh-tool-subagent-control'
@@ -240,25 +238,6 @@
                   toolName: subagent_claude_code
                   backgroundMode: one-shot
                   maxDepth: provider-managed
-
-              # The workflow worker backend. `@deepseek-ai/dsh-workflow-ptc` is
-              # the current package (the workflow registry on the host plane
-              # provides the PTC runtime); the older
-              # `@deepseek-ai/dsh-workflow-worker-thread` package no longer
-              # ships and failed activation.
-              - id: workflow-ptc
-                name: '@deepseek-ai/dsh-workflow-ptc'
-                config:
-                  provider: spawn
-
-              - id: tool-workflow
-                name: '@deepseek-ai/dsh-tool-workflow'
-
-              - id: tool-ralph
-                name: '@deepseek-ai/dsh-tool-ralph'
-                config:
-                  subagentProvider: spawn
-                  maxRounds: 64
 
           # ── remaining model-facing rows ──
           - id: tool-ask-user
